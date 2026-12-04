@@ -1,120 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level Up — 3D Bedroom</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Level Up · Home Playtest</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#14212a;color:#fff;font:16px system-ui}header{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;background:#1c303b}h1{font-size:19px;margin:0}button{border:0;border-radius:12px;background:#416b77;color:white;padding:12px 15px;font:inherit;touch-action:manipulation}button:active{background:#6d929c}#scene{height:min(72dvh,740px);min-height:360px;position:relative;overflow:hidden}#scene canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;top:12px;left:12px;max-width:75%;background:#182b35d9;padding:10px;border-radius:12px;font-size:14px}#joystick{position:absolute;left:20px;bottom:20px;width:132px;height:132px;border-radius:50%;background:#183646aa;border:2px solid #c0d5d766;touch-action:none;display:grid;place-items:center;user-select:none}#stick{width:56px;height:56px;border-radius:50%;background:#8db5c5cc;box-shadow:0 3px 12px #0005;pointer-events:none}#interact{position:absolute;bottom:25px;right:14px;background:#2c816e}#interact[hidden]{display:none}#hint{padding:12px 16px;font-size:14px;color:#c6d8d8}dialog{border:1px solid #8eacb3;border-radius:18px;background:#22333d;color:white;width:min(92vw,400px);padding:22px}dialog::backdrop{background:#0009}dialog button{margin-right:8px;margin-top:8px}#done{background:#2c816e}
-</style></head><body><header><h1>🏡 LEVEL UP <small>3D bedroom test</small></h1><span id="coins">🪙 0</span></header>
-<div id="scene"><div id="hud" role="status">Walk toward the bed or tap it to make it.</div><div id="joystick" aria-label="Drag to walk"><div id="stick"></div></div><button id="interact" hidden>🛏 Make bed</button><button id="taskInteract" hidden style="position:absolute;bottom:84px;right:14px;background:#876b9c"></button></div>
-<p id="hint">Phone: drag the circle to walk. Legs and arms now move while walking, and furniture blocks movement. The character turns to face the direction of travel. Swipe the room to rotate the view, or tap the floor to walk there. Tap the bed to approach it. Sample tasks only: complete the glowing reading book, lit laptop, laundry, trash, and dishes. This playtest does not change Trent's real tasks.</p>
-<dialog id="task"><h2 id="taskTitle">Make the bed</h2><p id="taskDescription">Straighten the sheet, pull up the blanket, and arrange the pillow.</p><button id="done">Mark complete · +20 coins</button><button id="close">Close</button></dialog>
+*{box-sizing:border-box}body{margin:0;background:#18262d;color:#f7f4ed;font:15px system-ui,-apple-system,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;background:#22383d}h1{font-size:18px;margin:0}small{font-size:11px;font-weight:400;color:#d3d9d2}button,input{font:inherit}button{border:0;border-radius:12px;background:#456d70;color:white;padding:10px 12px;cursor:pointer}button:focus-visible{outline:3px solid #ffd17a}button:disabled{opacity:.5}#rooms{display:flex;gap:6px;overflow-x:auto;padding:9px;background:#253a3d}#rooms button{flex-shrink:0;padding:9px 12px;background:#40595c}#rooms button.active{background:#bd895d;color:#18262d;font-weight:700}#scene{height:62dvh;min-height:340px;max-height:710px;position:relative;overflow:hidden}canvas{display:block;touch-action:none}#hud{position:absolute;top:12px;left:12px;right:12px;max-width:330px;background:#17282cda;padding:9px 12px;border-radius:12px;font-size:13px;pointer-events:none}#joy{position:absolute;bottom:17px;left:15px;width:110px;height:110px;border:2px solid #e7eee78a;background:#23424a99;border-radius:50%;display:grid;place-items:center;touch-action:none;user-select:none}#stick{width:45px;height:45px;border-radius:50%;background:#bad4cfb8;pointer-events:none}#action{position:absolute;right:12px;bottom:25px;background:#277f70;max-width:175px}#action[hidden]{display:none}#controls{padding:10px 13px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}#controls button{background:#5d6d65}#help{padding:0 14px 16px;color:#cbd6d0;font-size:13px;line-height:1.45}dialog{background:#25383b;color:#fff;border:1px solid #8aa7a3;border-radius:16px;padding:20px;width:min(92vw,450px);max-height:85dvh;overflow:auto}dialog::backdrop{background:#0009}dialog h2{margin-top:0}dialog button{margin:5px 5px 0 0}#complete{background:#27806b}#steps{padding-left:20px;line-height:1.7}#video{width:100%;max-height:220px}#parentPanel{background:#1e3034;padding:12px 14px;border-top:1px solid #4a6463}#parentPanel[hidden]{display:none}label{display:block;margin:8px 0}input{background:#e7eeeb;color:#1b3034;border-radius:7px;border:0;padding:8px;width:100%}.pill{font-size:12px;background:#3d5958;border-radius:10px;padding:6px 9px}#status{font-size:13px;color:#d6e7dc;margin:8px 0}
+</style></head><body>
+<header><h1>🏡 LEVEL UP <small>Home 2.0 · sandbox</small></h1><span id="coins">🪙 0</span></header>
+<nav id="rooms" aria-label="Rooms"><button data-room="bedroom" class="active">🛏 Bedroom</button><button data-room="bathroom">🚿 Bathroom</button><button data-room="laundry">🧺 Laundry</button><button data-room="kitchen">🍽 Kitchen</button><button data-room="cats">🐈 Cats</button></nav>
+<div id="scene"><div id="hud">Explore Trent's home. Walk near a glowing object to do its chore.</div><div id="joy" aria-label="Move character"><div id="stick"></div></div><button id="action" hidden>Do task</button></div>
+<div id="controls"><span class="pill" id="roomLabel">Bedroom</span><button id="parentToggle">⚙ Parent test controls</button><button id="reset">↺ Reset sample tasks</button></div>
+<div id="parentPanel" hidden><strong>Parent sandbox — not linked to Trent's real account</strong><p id="status"></p><button id="startDishwasher">▶ Start dishwasher (60 min)</button><button id="readyDishwasher">✓ Make dishes ready now (test)</button><button id="testDay">☀ Advance sample day</button><label>Instructional video URL for laundry (optional test link)<input id="videoUrl" type="url" placeholder="Paste a video URL for this browser only"></label><button id="saveVideo">Save test video link</button></div>
+<p id="help">Use the joystick or arrow/WASD keys to move. Swipe the scene to turn the camera. Switch rooms above. Walk near a glowing object or tap it. This is a visual playtest: sample progress is stored only in this browser; no real coins, parent accounts, or notifications are affected.</p>
+<dialog id="modal"><h2 id="taskTitle"></h2><p id="taskText"></p><ol id="steps"></ol><div id="videoBox" hidden><video id="video" controls playsinline></video></div><button id="complete">Done · +20 coins</button><button id="close">Close</button></dialog>
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.170.0';
-const host=document.getElementById('scene'),renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.prepend(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color('#b7d2d6');
-const camera=new THREE.PerspectiveCamera(65,1,.1,100);const hemi=new THREE.HemisphereLight(0xe6f8ff,0x715d4c,2.2);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe4b9,2.5);sun.position.set(-3,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.86})}
-const cream=mat('#efe3d2'),wood=mat('#b68b66'),dark=mat('#715746'),blue=mat('#6689a6'),quilt=mat('#7c9ab0'),rug=mat('#d8bba9'),green=mat('#7e9b85'),white=mat('#f7eee3');
-function cube(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function sphere(r,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-cube(10,.25,10,wood,0,-.13,0);cube(10,4,.2,cream,0,2,-5);cube(.2,4,10,cream,-5,2,0);
-cube(4,.03,3,rug,0,.02,1);cube(2.4,.12,1.6,dark,1.8,.55,-3.15);cube(2.25,.32,1.5,blue,1.8,.78,-3.15);const blanket=cube(2.25,.1,1.1,quilt,1.8,1,-2.9);cube(.9,.13,.45,white,1.1,1.03,-3.75);cube(.9,.13,.45,white,2.4,1.03,-3.75);
-cube(1.4,1.5,.65,wood,-3.8,.75,-3.8);for(let y of [.4,.8,1.2])cube(1.15,.08,.04,dark,-3.8,y,-3.44);
-cube(1.9,1.4,.07,mat('#c5dce2'),-1.4,2.3,-4.86);cube(.07,1.4,.1,white,-1.4,2.3,-4.79);cube(1.9,.07,.1,white,-1.4,2.3,-4.79);
-cube(1.9,.07,.1,white,-1.4,2.3,-4.79);
-// Bedroom 2.0 furniture and decorative details
-const bookcase=cube(1.35,2.15,.5,dark,-3.9,1.08,-1.45);
-for(const h of [.32,1.03,1.72])cube(1.27,.08,.55,wood,-3.9,h,-1.45);
-for(let i=0;i<12;i++)cube(.085,.32+(i%3)*.07,.26,mat(['#a65355','#567d83','#d9aa5b','#7d6c9c'][i%4]),-4.42+i*.095,1.25,-1.43);
-const desk=cube(1.75,.13,.8,wood,3.65,1.08,1.55);
-for(const x of [2.9,4.4])for(const z of [1.25,1.85])cube(.12,1,.12,dark,x,.52,z);
-cube(.68,.1,.65,blue,3.55,.48,2.65);cube(.12,.95,.12,dark,3.55,.65,2.85);
-cube(.52,.06,.46,mat('#9c795f'),-3.15,.08,3.65);cube(.26,.45,.26,mat('#7b9476'),-3.15,.38,3.65);
-for(const x of [-3.3,-3.05,-2.92])sphere(.2,green,x,.7,3.65);
-cube(.65,.9,.07,mat('#9d7185'),.4,2.5,-4.85);cube(.48,.72,.08,mat('#d4a95d'),.4,2.5,-4.79);
-cube(.14,1.65,.14,dark,-.75,.85,3.7);sphere(.36,mat('#eacb93'),-.75,1.75,3.7);
-const taskVisuals={},taskMeshes=[],taskPositions={
-reading:new THREE.Vector3(-3.65,0,-.75),school:new THREE.Vector3(3.45,0,.65),
-laundry:new THREE.Vector3(-1.25,0,1.75),trash:new THREE.Vector3(.85,0,1.5),
-dishes:new THREE.Vector3(3.4,0,.65)};
-function taskMesh(task,mesh){mesh.userData.task=task;taskMeshes.push(mesh);(taskVisuals[task]??=[]).push(mesh);return mesh}
-const redBook=taskMesh('reading',cube(.34,.48,.13,mat('#b53c53'),-3.65,2.42,-1.42));
-const bookGlow=taskMesh('reading',sphere(.1,mat('#f7c56b'),-3.65,2.77,-1.42));
-const laptopBase=taskMesh('school',cube(.78,.05,.55,dark,3.65,1.18,1.55));
-const laptopScreen=taskMesh('school',cube(.78,.52,.06,mat('#7fc8e4'),3.65,1.48,1.28));
-const socks=taskMesh('laundry',cube(.42,.07,.17,white,-1.1,.07,1.8));
-const pants=taskMesh('laundry',cube(.45,.07,.75,blue,-1.8,.07,2.1));
-const chips=taskMesh('trash',cube(.33,.07,.45,mat('#dbad51'),.8,.07,1.55));
-const wrapper=taskMesh('trash',cube(.25,.04,.16,mat('#b75956'),1.35,.06,2.1));
-const plate=taskMesh('dishes',sphere(.23,white,3.25,1.25,1.75));
-const cup=taskMesh('dishes',cube(.14,.25,.14,mat('#b0c5b9'),3.9,1.32,1.75));
-const taskNames={reading:'Read today',school:'Schoolwork',laundry:'Pick up laundry',trash:'Throw away trash',dishes:'Take dishes to kitchen'};
-const taskDetails={
-reading:'Read your assigned pages, then mark your reading complete.',
-school:'Finish your Miacademy lessons, then mark your schoolwork complete.',
-laundry:'Pick up the socks and pants and put them in the hamper.',
-trash:'Collect the chip bag and wrappers and put them in the trash.',
-dishes:'Bring the dirty dishes to the kitchen.'};
-const taskDone={};try{Object.assign(taskDone,JSON.parse(localStorage.getItem('level-up-bedroom-tasks')||'{}'))}catch{}
-function syncTaskWorld(){for(const [key,meshes] of Object.entries(taskVisuals))for(const mesh of meshes)mesh.visible=!taskDone[key];}
-syncTaskWorld();
-
-const avatar=new THREE.Group();scene.add(avatar);avatar.position.set(0,0,2.5);
-cube(.62,.85,.4,mat('#547caa'),0,1.15,0,avatar);sphere(.37,mat('#e8b88f'),0,1.87,0,avatar);sphere(.39,mat('#493c36'),0,2.13,-.08,avatar);const leftLeg=new THREE.Group(),rightLeg=new THREE.Group(),leftArm=new THREE.Group(),rightArm=new THREE.Group();
-leftLeg.position.set(-.2,.65,0);rightLeg.position.set(.2,.65,0);avatar.add(leftLeg,rightLeg);
-cube(.23,.55,.3,dark,0,-.27,0,leftLeg);cube(.23,.55,.3,dark,0,-.27,0,rightLeg);
-leftArm.position.set(-.43,1.5,0);rightArm.position.set(.43,1.5,0);avatar.add(leftArm,rightArm);
-cube(.2,.65,.27,mat('#547caa'),0,-.3,0,leftArm);cube(.2,.65,.27,mat('#547caa'),0,-.3,0,rightArm);
-const eyes=mat('#282b35'),nose=mat('#cf957b'),smile=mat('#754b43');
-sphere(.055,eyes,-.14,1.9,-.338,avatar);sphere(.055,eyes,.14,1.9,-.338,avatar);
-sphere(.065,nose,0,1.79,-.365,avatar);
-cube(.18,.025,.018,smile,0,1.7,-.355,avatar);
-cube(.18,.18,.018,mat('#e2b969'),0,1.22,-.212,avatar);
-
-const catBlack=mat('#292b32'),catOrange=mat('#d68b4d');function cat(x,z,m,scale){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);sphere(.34,m,0,.3,0,g);sphere(.24,m,0,.53,-.2,g);cube(.13,.26,.1,m,-.14,.77,-.24,g);cube(.13,.26,.1,m,.14,.77,-.24,g);return g}
-const cats=[cat(-2,1,catBlack,1),cat(3,1.2,catOrange,.78)];
-let completed=false;try{completed=localStorage.getItem('level-up-3d-bed-test')==='true'}catch{}
-function sync(){blanket.material=completed?green:quilt;document.getElementById('coins').textContent='🪙 '+(completed?20:0);document.getElementById('done').textContent=completed?'Mark incomplete':'Mark complete · +20 coins';document.getElementById('hud').textContent=completed?'Bed made! Great work.':'Walk toward the bed or tap it to make it.'}sync();
-const dlg=document.getElementById('task');let selectedTask='bed';const taskInteract=document.getElementById('taskInteract');function openWorldTask(key){if(taskDone[key])return;selectedTask=key;document.getElementById('taskTitle').textContent=taskNames[key];document.getElementById('taskDescription').textContent=taskDetails[key];document.getElementById('done').textContent='Mark complete · +20 coins';if(!dlg.open)dlg.showModal()}const interact=document.getElementById('interact');const bedSpot=new THREE.Vector3(1.8,0,-1.65);let walkTarget=null,pendingBed=false,pendingTask=null;function nearBed(){return avatar.position.distanceTo(bedSpot)<1.7}function openTask(){selectedTask='bed';document.getElementById('taskTitle').textContent='Make the bed';document.getElementById('taskDescription').textContent='Straighten the sheet, pull up the blanket, and arrange the pillow.';if(!nearBed()){pendingBed=true;walkTarget=bedSpot.clone();document.getElementById('hud').textContent='Walking over to the bed…';return;}sync();if(!dlg.open)dlg.showModal()}
-interact.onclick=openTask;taskInteract.onclick=()=>{const key=Object.keys(taskPositions).find(k=>!taskDone[k]&&avatar.position.distanceTo(taskPositions[k])<1.65);if(key)openWorldTask(key)};document.getElementById('close').onclick=()=>dlg.close();document.getElementById('done').onclick=()=>{if(selectedTask==='bed'){completed=!completed;try{localStorage.setItem('level-up-3d-bed-test',String(completed))}catch{}sync()}else{taskDone[selectedTask]=true;try{localStorage.setItem('level-up-bedroom-tasks',JSON.stringify(taskDone))}catch{}syncTaskWorld();document.getElementById('hud').textContent=taskNames[selectedTask]+' complete!'}updateCoins();dlg.close()};function updateCoins(){document.getElementById('coins').textContent='🪙 '+((completed?20:0)+Object.values(taskDone).filter(Boolean).length*20)}updateCoins();
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(),floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);let yaw=0,drag=null;
-renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(e.clientX-drag.startX)>8||Math.abs(e.clientY-drag.startY)>8)drag.moved=true;if(drag.moved)yaw-=dx*.008;drag.x=e.clientX;drag.y=e.clientY});
-renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(pointer,camera);if(ray.intersectObjects([blanket]).length){openTask();return}const hits=ray.intersectObjects(taskMeshes.filter(m=>m.visible));if(hits.length){const key=hits[0].object.userData.task;if(avatar.position.distanceTo(taskPositions[key])<1.8)openWorldTask(key);else{walkTarget=taskPositions[key].clone();pendingTask=key;document.getElementById('hud').textContent='Walking to '+taskNames[key]+'…'}return}const point=new THREE.Vector3();if(ray.ray.intersectPlane(floorPlane,point)){walkTarget=point;pendingBed=false}});
-const joy=document.getElementById('joystick'),stick=document.getElementById('stick');let joyId=null,axisX=0,axisY=0;
-function setJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.max(1,Math.hypot(dx,dy)),max=42,scale=Math.min(1,max/len);const x=dx*scale,y=dy*scale;stick.style.transform='translate('+x+'px,'+y+'px)';axisX=x/max;axisY=y/max}
-joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;joy.setPointerCapture(e.pointerId);walkTarget=null;pendingBed=false;pendingTask=null;setJoy(e)});
-joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e)});
-function clearJoy(e){if(e.pointerId!==joyId)return;joyId=null;axisX=axisY=0;stick.style.transform=''}
-joy.addEventListener('pointerup',clearJoy);joy.addEventListener('pointercancel',clearJoy);joy.addEventListener('lostpointercapture',clearJoy);
-const held=new Set();document.addEventListener('keydown',e=>{const m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(m){held.add(m);walkTarget=null;e.preventDefault()}});document.addEventListener('keyup',e=>{const m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(m)held.delete(m)});
-// Player radius plus a small clearance from solid furniture.
-const blockers=[
-{x1:.35,x2:3.25,z1:-4.25,z2:-2.05}, // bed
-{x1:-4.85,x2:-2.65,z1:-4.85,z2:-3.05}, // dresser
-{x1:-4.85,x2:-2.95,z1:-2.1,z2:-.85}, // bookshelf
-{x1:2.55,x2:4.8,z1:1.0,z2:2.15}, // desk
-{x1:3.15,x2:3.95,z1:2.35,z2:3.05} // chair
-];
-function freeAt(x,z){const r=.29;if(x< -4.55||x>4.55||z< -4.55||z>4.55)return false;return !blockers.some(b=>x>b.x1-r&&x<b.x2+r&&z>b.z1-r&&z<b.z2+r)}
-function moveWithCollision(dx,dz){const x=avatar.position.x,z=avatar.position.z;if(freeAt(x+dx,z))avatar.position.x=x+dx;if(freeAt(avatar.position.x,z+dz))avatar.position.z=z+dz}
-let stride=0;
-const clock=new THREE.Clock();function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(held.has('left'))yaw+=dt*1.8;if(held.has('right'))yaw-=dt*1.8;
-let vx=axisX,vz=axisY;if(held.has('up'))vz-=1;if(held.has('down'))vz+=1;
-if(walkTarget){const dx=walkTarget.x-avatar.position.x,dz=walkTarget.z-avatar.position.z,d=Math.hypot(dx,dz);if(d<.65){walkTarget=null;if(pendingBed){pendingBed=false;openTask()}if(pendingTask){const key=pendingTask;pendingTask=null;openWorldTask(key)}}else{vx=dx/d;vz=dz/d}}
-let moved=false;
-if(vx||vz){const norm=Math.max(1,Math.hypot(vx,vz));const worldX=(vx*Math.cos(yaw)+vz*Math.sin(yaw))/norm,worldZ=(-vx*Math.sin(yaw)+vz*Math.cos(yaw))/norm;
-const oldX=avatar.position.x,oldZ=avatar.position.z;
-moveWithCollision((walkTarget?vx:worldX)*dt*2.5,(walkTarget?vz:worldZ)*dt*2.5);
-moved=Math.hypot(avatar.position.x-oldX,avatar.position.z-oldZ)>.0001;
-if(walkTarget&&!moved){walkTarget=null;pendingBed=false;pendingTask=null;document.getElementById('hud').textContent='Furniture is in the way. Walk around it.'}}
-const swing=moved?Math.sin(stride+=dt*10)*.55:0;
-leftLeg.rotation.x+=(swing-leftLeg.rotation.x)*Math.min(1,dt*12);
-rightLeg.rotation.x+=(-swing-rightLeg.rotation.x)*Math.min(1,dt*12);
-leftArm.rotation.x+=(-swing*.65-leftArm.rotation.x)*Math.min(1,dt*12);
-rightArm.rotation.x+=(swing*.65-rightArm.rotation.x)*Math.min(1,dt*12);
-avatar.children[0].rotation.z=moved?Math.sin(stride)*.025:0;
-if(vx||vz){const mx=walkTarget?vx:(vx*Math.cos(yaw)+vz*Math.sin(yaw)),mz=walkTarget?vz:(-vx*Math.sin(yaw)+vz*Math.cos(yaw));const facing=Math.atan2(-mx,-mz);avatar.rotation.y+=Math.atan2(Math.sin(facing-avatar.rotation.y),Math.cos(facing-avatar.rotation.y))*Math.min(1,dt*9);}interact.hidden=!nearBed();const closeTask=Object.keys(taskPositions).find(k=>!taskDone[k]&&avatar.position.distanceTo(taskPositions[k])<1.65);taskInteract.hidden=!closeTask;if(closeTask)taskInteract.textContent='✨ '+taskNames[closeTask];
-const behind=new THREE.Vector3(avatar.position.x+Math.sin(yaw)*3.35,2.75,avatar.position.z+Math.cos(yaw)*3.35);camera.position.lerp(behind,Math.min(1,dt*7));camera.lookAt(avatar.position.x-Math.sin(yaw)*1.3,1.45,avatar.position.z-Math.cos(yaw)*1.3);redBook.position.y=2.42+Math.sin(performance.now()*.002)*.11;bookGlow.position.y=redBook.position.y+.35;cats.forEach((c,i)=>{c.position.x+=Math.sin(performance.now()*.00045+i*3)*dt*.12;c.rotation.y=Math.sin(performance.now()*.0004+i)*.2});renderer.render(scene,camera)}
-function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();frame();
+const $=id=>document.getElementById(id), host=$('scene'), renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#a9c6c7');const camera=new THREE.PerspectiveCamera(62,1,.1,80);scene.add(new THREE.HemisphereLight(0xf9f6e9,0x8d766b,2.3));const sun=new THREE.DirectionalLight(0xffe5bc,2.6);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.79}), materials={wall:M('#eee1ce'),floor:M('#ad8c6b'),trim:M('#f6efe3'),wood:M('#987051'),dark:M('#57493e'),sage:M('#819b89'),cream:M('#f4ebdc'),blue:M('#67899f'),gold:M('#e9bd69'),pink:M('#c47c83'),metal:M('#b6c1c0'),water:M('#6ebfd5'),black:M('#34343b')};
+function box(w,h,d,m,x,y,z,p=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
+function ball(r,m,x,y,z,p=scene){const o=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}
+function cyl(rt,rb,h,m,x,y,z,p=scene){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o}
+const world=new THREE.Group();scene.add(world);let room='bedroom',props=[],blockers=[],activeTask=null,selected=null,clock=new THREE.Clock(),yaw=0,walkTarget=null,joyX=0,joyY=0,dayOffset=0;
+const stateKey='levelup-home2-sandbox',today=()=>{const d=new Date();d.setDate(d.getDate()+dayOffset);return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+let state={done:{},dishwasherStarted:0,dishwasherCompleted:0,showerLast:'',video:''};try{state={...state,...JSON.parse(localStorage.getItem(stateKey)||'{}')}}catch{}
+function save(){localStorage.setItem(stateKey,JSON.stringify(state));updateCoins();updateStatus()}
+function doneKey(id){return today()+':'+id}
+function completed(id){if(id==='shower')return state.showerLast===today();if(id==='dishwasher')return !!state.dishwasherCompleted&&state.dishwasherCompleted>=state.dishwasherStarted&&state.dishwasherStarted>0;return !!state.done[doneKey(id)]}
+function available(id){if(completed(id))return false;if(id==='dishwasher')return state.dishwasherStarted>0&&Date.now()-state.dishwasherStarted>=3600000;if(id==='shower'){if(!state.showerLast)return true;const a=new Date(today()+'T12:00:00'),b=new Date(state.showerLast+'T12:00:00');return (a-b)/86400000>=2}if(id==='brush2')return !!state.done[doneKey('brush1')]&&Date.now()-state.done[doneKey('brush1')]>=8*3600000;return true}
+const taskData={
+bed:['Make bed','Straighten the bedding and arrange the pillows.'],
+reading:['Reading','Read your assigned pages.'],
+school:['Schoolwork','Finish your Miacademy lessons.'],
+pickup:['Pick up clothes','Put dirty clothes into the hamper.'],
+trash:['Pick up trash','Put wrappers and chip bags in the trash.'],
+dishesRoom:['Take dishes to kitchen','Carry any dirty dishes from your bedroom to the kitchen.'],
+brush1:['Brush teeth · first time','Brush your teeth thoroughly.'],
+brush2:['Brush teeth · second time','Brush your teeth again, at least eight hours after the first brushing.'],
+deodorant:['Put on deodorant','Use your deodorant today.'],
+shower:['Take a shower','Wash your body and hair as needed, then put on clean clothes.'],
+wash:['Do laundry','Complete the real laundry process from washing through putting away.'],
+dishwasher:['Empty clean dishwasher','Put the clean dishes away in their usual places.'],
+food:['Check cat food','Check both cats’ food and refill only if needed.'],
+water:['Check cat water','Check the water and refresh or refill it as needed.'],
+litter:['Scoop litter box','Scoop the litter and tidy the litter area.']
+};
+const steps={wash:['Gather dirty laundry and check clothing labels.','Load the washer and add the correct amount of detergent.','Select the settings shown in your home video and start it.','When finished, move suitable clothes to the dryer.','Use the correct dryer settings.','Fold or hang clothes and put everything away.']};
+function register(id,mesh,x,z){mesh.userData.task=id;props.push({id,mesh,x,z,baseY:mesh.position.y});return mesh}
+function wallRoom(floor='#ad8c6b'){const fm=M(floor);box(10,.24,10,fm,0,-.13,0,world);box(10,3.9,.16,materials.wall,0,1.95,-4.95,world);box(.16,3.9,10,materials.wall,-4.95,1.95,0,world);box(10,.12,.14,materials.trim,0,.12,-4.83,world);box(.14,.12,10,materials.trim,-4.83,.12,0,world)}
+function blocker(x1,x2,z1,z2){blockers.push({x1,x2,z1,z2})}
+function taskBeacon(id,x,y,z){const mesh=ball(.2,materials.gold,x,y,z,world);register(id,mesh,x,z);return mesh}
+function bedroom(){wallRoom();box(3.2,.025,2.5,M('#d4b4a0'),0,.03,1.2,world);
+box(2.6,.5,1.7,materials.dark,2,.45,-3.45,world);box(2.5,.3,1.65,materials.blue,2,.81,-3.45,world);box(2.5,.11,1.2,materials.sage,2,1.01,-3.18,world);box(.85,.14,.4,materials.cream,1.32,1.05,-4.05,world);box(.85,.14,.4,materials.cream,2.55,1.05,-4.05,world);blocker(.55,3.45,-4.55,-2.4);taskBeacon('bed',.25,1.5,-2.5);
+box(1.4,1.5,.7,materials.wood,-3.8,.75,-3.8,world);for(let h of [.45,.85,1.25])box(1.12,.07,.05,materials.dark,-3.8,h,-3.4,world);blocker(-4.7,-2.9,-4.6,-3.2);
+box(1.45,2.1,.5,materials.dark,-4,1.05,-1.55,world);for(let h of [.35,1,1.7])box(1.3,.08,.55,materials.wood,-4,h,-1.55,world);for(let i=0;i<10;i++)box(.09,.3+(i%3)*.09,.26,M(['#9f5c5f','#d9b568','#628b91'][i%3]),-4.55+i*.12,1.25,-1.5,world);blocker(-4.85,-3.15,-2,-1);taskBeacon('reading',-3.2,2.45,-1.4);
+box(1.85,.12,.85,materials.wood,3.65,1.05,1.45,world);for(let x of [2.85,4.4])for(let z of [1.15,1.78])box(.1,.98,.1,materials.dark,x,.53,z,world);box(.75,.06,.55,materials.dark,3.65,1.15,1.45,world);box(.75,.5,.06,materials.blue,3.65,1.43,1.15,world);blocker(2.65,4.65,1,2);taskBeacon('school',2.7,1.85,.95);
+box(.7,.12,.7,materials.sage,3.55,.5,2.55,world);box(.13,.85,.13,materials.dark,3.55,.58,2.75,world);blocker(3.05,4.1,2.15,3.1);
+box(.65,.9,.07,materials.pink,-.5,2.45,-4.82,world);box(.48,.7,.08,materials.gold,-.5,2.45,-4.75,world);
+box(.65,.65,.55,materials.wood,-3.95,.33,2.85,world);cyl(.22,.16,.38,M('#b57d64'),-3.95,.83,2.85,world);for(let i=0;i<6;i++){const leaf=ball(.12,materials.sage,-3.95+Math.sin(i*2.4)*.21,1.07+Math.cos(i)*.14,2.85+Math.cos(i*2.4)*.18,world);leaf.scale.y=1.7}
+cyl(.2,.26,.05,materials.dark,-2.55,.03,3.65,world);cyl(.045,.045,1.5,materials.dark,-2.55,.8,3.65,world);const shade=cyl(.24,.4,.43,materials.cream,-2.55,1.75,3.65,world);shade.material.emissive=new THREE.Color('#5d4930');blocker(-2.85,-2.25,3.35,3.95);
+box(.5,.07,.25,materials.cream,-1.1,.05,1.9,world);box(.5,.07,.7,materials.blue,-1.8,.05,2.4,world);taskBeacon('pickup',-1.3,.55,2);
+box(.3,.06,.45,materials.gold,.7,.06,1.7,world);box(.25,.04,.2,materials.pink,1.15,.06,2.1,world);taskBeacon('trash',.8,.55,1.9);
+cyl(.23,.23,.07,materials.cream,2.5,.08,3.5,world);taskBeacon('dishesRoom',2.5,.65,3.5);
+}
+function bathroom(){wallRoom('#bfc8c0');box(3.1,.025,2.2,M('#a4c1c0'),0,.02,1.5,world);
+box(2.25,.12,1.3,materials.cream,-3.45,.65,-3.7,world);box(2.1,.5,1.15,materials.metal,-3.45,.37,-3.7,world);box(2.2,1.4,.09,materials.metal,-3.45,2.15,-4.79,world);blocker(-4.7,-2.2,-4.7,-2.8);
+box(2.1,.9,.75,materials.wood,2.9,.45,-4.25,world);cyl(.46,.46,.08,materials.cream,2.9,.96,-4.25,world);cyl(.04,.04,.25,materials.metal,2.9,1.15,-4.55,world);box(1.55,1.05,.06,M('#c6dadd'),2.9,2,-4.79,world);blocker(1.7,4.1,-4.7,-3.65);
+cyl(.08,.08,.45,materials.blue,2.1,1.2,-4.2,world);taskBeacon('brush1',1.8,1.8,-3.55);taskBeacon('brush2',2.5,1.8,-3.55);
+cyl(.1,.1,.3,materials.sage,3.7,1.14,-4.2,world);taskBeacon('deodorant',3.7,1.8,-3.55);
+box(.65,.65,.8,materials.cream,-3.8,.4,1,world);box(.6,.1,.7,materials.cream,-3.8,.78,1,world);blocker(-4.25,-3.3,.55,1.5);
+taskBeacon('shower',-2.25,2.3,-3.2);
+}
+function laundry(){wallRoom('#c5b9aa');box(1.7,1.6,1.4,materials.cream,-2.8,.8,-3.65,world);box(1.7,1.6,1.4,materials.cream,.15,.8,-3.65,world);for(let x of [-2.8,.15]){const ring=cyl(.52,.52,.04,materials.metal,x,.9,-2.92,world);ring.rotation.x=Math.PI/2;const glass=cyl(.42,.42,.05,materials.blue,x,.9,-2.87,world);glass.rotation.x=Math.PI/2;box(1.3,.18,.12,materials.metal,x,1.48,-2.91,world)}blocker(-3.8,-1.8,-4.65,-2.85);blocker(-.9,1.2,-4.65,-2.85);
+cyl(.55,.4,.75,materials.wood,2.75,.4,-3.7,world);for(let i=0;i<6;i++)ball(.19,[materials.blue,materials.cream,materials.pink][i%3],2.75+Math.sin(i*2.4)*.25,.85+(i%3)*.1,-3.7+Math.cos(i*2.4)*.22,world);blocker(2.1,3.4,-4.3,-3.1);taskBeacon('wash',2.6,1.65,-2.9);
+box(2.1,.08,.75,materials.wood,3.3,1.15,1.6,world);for(let x of [2.4,4.2])box(.12,1.1,.12,materials.dark,x,.55,1.6,world);box(.7,.15,.55,materials.cream,3.3,1.25,1.6,world);blocker(2.1,4.5,1.15,2);
+}
+function kitchen(){wallRoom('#d6c5a8');box(3.5,.9,.8,materials.wood,-2.7,.45,-4.3,world);box(3.5,.13,.95,materials.cream,-2.7,.98,-4.3,world);blocker(-4.7,-.75,-4.75,-3.65);
+box(1,.08,.65,materials.metal,-3.6,1.06,-4.28,world);cyl(.04,.04,.3,materials.metal,-3.6,1.3,-4.55,world);
+box(1.2,.85,.85,materials.cream,-1.75,1.48,-4.3,world);box(1,.5,.08,materials.metal,-1.75,1.52,-3.83,world);box(.82,.38,.09,materials.blue,-1.75,1.55,-3.76,world);taskBeacon('dishwasher',-1.25,2.4,-3.5);
+box(2.4,.9,.85,materials.wood,3.45,.45,-4.3,world);box(2.4,.12,.95,materials.cream,3.45,.98,-4.3,world);blocker(2.15,4.7,-4.75,-3.65);
+box(1.4,.12,1.3,materials.wood,2.7,.9,1.1,world);for(let x of [2.15,3.25])for(let z of [.65,1.55])box(.1,.85,.1,materials.dark,x,.45,z,world);blocker(1.8,3.6,.3,1.85);
+}
+function catModel(x,z,coat,s){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);world.add(g);const body=ball(.33,coat,0,.32,0,g);body.scale.z=1.35;ball(.24,coat,0,.57,-.25,g);for(let dx of [-.16,.16]){const ear=box(.16,.24,.11,coat,dx,.78,-.28,g);ear.rotation.z=dx*1.3}const tail=cyl(.07,.09,.65,coat,0,.5,.48,g);tail.rotation.x=.55;return g}
+function cats(){wallRoom('#b9a88e');catModel(-2.4,1.4,materials.black,1);catModel(2.2,1.7,M('#d08b4e'),.78);box(2,.15,.8,materials.wood,-3.3,.07,-3.75,world);
+for(let x of [-3.75,-2.85]){cyl(.43,.36,.17,materials.metal,x,.16,-3.7,world);cyl(.33,.33,.03,x===-3.75?materials.gold:materials.water,x,.26,-3.7,world)}taskBeacon('food',-3.8,.8,-2.9);taskBeacon('water',-2.8,.8,-2.9);
+box(1.3,.65,.9,materials.sage,3.2,.35,-3.6,world);box(1.15,.07,.78,materials.cream,3.2,.7,-3.6,world);cyl(.05,.05,.85,materials.dark,4.1,.55,-3.6,world);taskBeacon('litter',3.2,1.4,-2.8);blocker(2.4,4.1,-4.2,-2.95)}
+const avatar=new THREE.Group();scene.add(avatar);const skin=M('#d6a27e'),shirt=M('#597f9e'),pants=M('#4d596b'),hair=M('#4b3730');
+box(.54,.78,.32,shirt,0,1.16,0,avatar);ball(.32,skin,0,1.83,0,avatar);const cap=ball(.33,hair,0,2.02,.04,avatar);cap.scale.y=.58;
+for(let x of [-.13,.13])ball(.035,materials.dark,x,1.84,-.305,avatar);ball(.055,skin,0,1.75,-.32,avatar);
+const limbs=[];for(let x of [-.18,.18]){const leg=new THREE.Group();leg.position.set(x,.76,0);avatar.add(leg);box(.21,.68,.26,pants,0,-.34,0,leg);box(.25,.12,.4,materials.dark,0,-.68,-.07,leg);limbs.push(leg)}for(let x of [-.35,.35]){const arm=new THREE.Group();arm.position.set(x,1.48,0);avatar.add(arm);box(.18,.58,.24,shirt,0,-.28,0,arm);ball(.1,skin,0,-.61,0,arm);limbs.push(arm)}
+function buildRoom(name){room=name;while(world.children.length)world.remove(world.children[0]);props=[];blockers=[];walkTarget=null;avatar.position.set(0,0,3.15);avatar.rotation.y=0;({bedroom,bathroom,laundry,kitchen,cats})[name]();document.querySelectorAll('[data-room]').forEach(b=>b.classList.toggle('active',b.dataset.room===name));$('roomLabel').textContent=name[0].toUpperCase()+name.slice(1);$('hud').textContent='Walk toward a glowing task marker. Tap a marker to open its task.';updateStatus()}
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>buildRoom(b.dataset.room));
+function updateCoins(){const n=Object.keys(state.done).filter(k=>!!state.done[k]).length+(state.showerLast?1:0)+(state.dishwasherCompleted?1:0);$('coins').textContent='🪙 '+n*20}
+function updateStatus(){if(!state.dishwasherStarted)$('status').textContent='Dishwasher not started.';else if(completed('dishwasher'))$('status').textContent='Dishwasher emptied.';else{const left=Math.max(0,Math.ceil((state.dishwasherStarted+3600000-Date.now())/60000));$('status').textContent=left?'Dishwasher ready in '+left+' min.':'Dishwasher ready for Trent to empty.'}}
+function openTask(id){if(!available(id)){if(id==='brush2')$('hud').textContent='Second brushing unlocks eight hours after the first.';else if(id==='dishwasher')$('hud').textContent='Dishwasher is still running.';return}selected=id;$('taskTitle').textContent=taskData[id][0];$('taskText').textContent=taskData[id][1];$('steps').innerHTML='';for(const step of steps[id]||[]){const li=document.createElement('li');li.textContent=step;$('steps').append(li)}$('videoBox').hidden=!(id==='wash'&&state.video);if(id==='wash'&&state.video){$('video').src=state.video}else{$('video').removeAttribute('src');$('video').load()}$('modal').showModal()}
+$('close').onclick=()=>{$('video').pause();$('modal').close()};
+$('complete').onclick=()=>{if(!selected)return;if(selected==='shower')state.showerLast=today();else if(selected==='dishwasher')state.dishwasherCompleted=Date.now();else state.done[doneKey(selected)]=Date.now();save();$('modal').close();$('hud').textContent='Nice work! '+taskData[selected][0]+' complete. 🪙 +20';selected=null};
+$('parentToggle').onclick=()=>{$('parentPanel').hidden=!$('parentPanel').hidden;updateStatus()};
+$('startDishwasher').onclick=()=>{state.dishwasherStarted=Date.now();state.dishwasherCompleted=0;save();$('hud').textContent='Dishwasher running. Task appears in 60 minutes.'};
+$('readyDishwasher').onclick=()=>{state.dishwasherStarted=Date.now()-3600001;state.dishwasherCompleted=0;save();$('hud').textContent='Dishwasher is ready (test).'};
+$('testDay').onclick=()=>{dayOffset++;buildRoom(room);$('hud').textContent='Sample calendar advanced to '+today()};
+$('saveVideo').onclick=()=>{state.video=$('videoUrl').value.trim();save();$('hud').textContent='Video link saved in this browser.'};$('videoUrl').value=state.video;
+$('reset').onclick=()=>{if(!confirm('Reset this browser’s sample task progress?'))return;state={done:{},dishwasherStarted:0,dishwasherCompleted:0,showerLast:'',video:state.video};dayOffset=0;save();buildRoom(room)};
+const action=$('action');action.onclick=()=>{if(activeTask)openTask(activeTask)};
+function free(x,z){if(x< -4.55||x>4.55||z< -4.55||z>4.55)return false;const r=.27;return !blockers.some(b=>x>b.x1-r&&x<b.x2+r&&z>b.z1-r&&z<b.z2+r)}
+function move(dx,dz){if(free(avatar.position.x+dx,avatar.position.z))avatar.position.x+=dx;if(free(avatar.position.x,avatar.position.z+dz))avatar.position.z+=dz}
+let pointerStart=null;const ray=new THREE.Raycaster(),p=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY,lx:e.clientX,moved:false};renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!pointerStart)return;const dx=e.clientX-pointerStart.lx;if(Math.abs(e.clientX-pointerStart.x)>9||Math.abs(e.clientY-pointerStart.y)>9)pointerStart.moved=true;if(pointerStart.moved)yaw-=dx*.007;pointerStart.lx=e.clientX});
+renderer.domElement.addEventListener('pointerup',e=>{if(!pointerStart)return;const moved=pointerStart.moved;pointerStart=null;if(moved)return;const r=renderer.domElement.getBoundingClientRect();p.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(p,camera);const hits=ray.intersectObjects(props.filter(t=>available(t.id)).map(t=>t.mesh));if(hits.length){openTask(hits[0].object.userData.task);return}const point=new THREE.Vector3();if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),point))walkTarget=point});
+const joy=$('joy'),stick=$('stick');let joyId=null;function joyMove(e){const r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,scale=Math.min(1,37/Math.max(1,Math.hypot(x,y)));joyX=x*scale/37;joyY=y*scale/37;stick.style.transform='translate('+(joyX*37)+'px,'+(joyY*37)+'px)'}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();joyId=e.pointerId;joy.setPointerCapture(joyId);walkTarget=null;joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});function stop(e){if(e.pointerId!==joyId)return;joyId=null;joyX=joyY=0;stick.style.transform=''}joy.addEventListener('pointerup',stop);joy.addEventListener('pointercancel',stop);joy.addEventListener('lostpointercapture',stop);
+const held=new Set();window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(e.key)){held.add(e.key);walkTarget=null;e.preventDefault()}});window.addEventListener('keyup',e=>held.delete(e.key));
+let stride=0;function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);let vx=joyX,vz=joyY;if(held.has('ArrowUp')||held.has('w'))vz-=1;if(held.has('ArrowDown')||held.has('s'))vz+=1;if(held.has('ArrowLeft')||held.has('a'))vx-=1;if(held.has('ArrowRight')||held.has('d'))vx+=1;
+if(walkTarget){const dx=walkTarget.x-avatar.position.x,dz=walkTarget.z-avatar.position.z,dist=Math.hypot(dx,dz);if(dist<.35)walkTarget=null;else{vx=dx/dist;vz=dz/dist}}
+let moving=false;if(vx||vz){const norm=Math.max(1,Math.hypot(vx,vz)),wx=walkTarget?vx/norm:(vx*Math.cos(yaw)+vz*Math.sin(yaw))/norm,wz=walkTarget?vz/norm:(-vx*Math.sin(yaw)+vz*Math.cos(yaw))/norm;const x=avatar.position.x,z=avatar.position.z;move(wx*dt*2.4,wz*dt*2.4);moving=Math.hypot(x-avatar.position.x,z-avatar.position.z)>.0001;if(walkTarget&&!moving)walkTarget=null;const facing=Math.atan2(-wx,-wz);avatar.rotation.y+=Math.atan2(Math.sin(facing-avatar.rotation.y),Math.cos(facing-avatar.rotation.y))*Math.min(1,dt*10)}
+const swing=moving?Math.sin(stride+=dt*10)*.48:0;for(let i=0;i<4;i++)limbs[i].rotation.x+=((i%2?-1:1)*(i<2?swing:-swing*.65)-limbs[i].rotation.x)*Math.min(1,dt*10);
+activeTask=null;let nearest=1.75;for(const t of props){t.mesh.visible=available(t.id);if(!t.mesh.visible)continue;t.mesh.position.y=t.baseY+Math.sin(performance.now()*.002+t.x)*.085;const dist=Math.hypot(avatar.position.x-t.x,avatar.position.z-t.z);if(dist<nearest){nearest=dist;activeTask=t.id}}action.hidden=!activeTask;if(activeTask)action.textContent='✨ '+taskData[activeTask][0];
+const portrait=host.clientWidth/host.clientHeight<.8;const distance=portrait?5.9:4.7;const desired=new THREE.Vector3(avatar.position.x+Math.sin(yaw)*distance,portrait?3.55:3.15,avatar.position.z+Math.cos(yaw)*distance);camera.position.lerp(desired,Math.min(1,dt*6));camera.lookAt(avatar.position.x-Math.sin(yaw)*1.2,1.25,avatar.position.z-Math.cos(yaw)*1.2);renderer.render(scene,camera)}
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w/h<.8?70:60;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);buildRoom('bedroom');updateCoins();resize();animate();
 </script></body></html>
